@@ -341,7 +341,7 @@ function textSticker(g, o) {
 /* ───────────────────────── brand logos ───────────────────────── */
 const LOGO = {};
 async function loadLogos() {
-  await Promise.all(Object.entries(window.LOGO_SRC).map(async ([k, src]) => { const im = new Image(); im.src = src; try { await im.decode(); } catch (e) { await new Promise(r => { im.onload = r; im.onerror = r; }); } LOGO[k] = im; }));
+  await Promise.all(Object.entries(window.LOGO_SRC).map(async ([k, src]) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = src; try { await im.decode(); } catch (e) { await new Promise(r => { im.onload = r; im.onerror = r; }); } LOGO[k] = im; }));
   LOGO.chai = makeChaiLogo();
 }
 function outlined(img, pad, col) {
